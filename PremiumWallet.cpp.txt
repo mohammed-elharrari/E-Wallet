@@ -1,0 +1,63 @@
+#include "PremiumWallet.h"
+
+PremiumWallet::PremiumWallet(double s, string titulaire, int id, string devise):
+			  StandardWallet(s,titulaire,id,devise){
+	cashbackCumule = 0;
+}
+
+double PremiumWallet::utiliserCashback() {
+	if (cashbackCumule <= 0) {
+		cout << "No cashbackCumulee!" << endl;
+	}
+	deposer(cashbackCumule);
+
+	cout << "Cashback utilise : " << cashbackCumule << endl;
+
+	return cashbackCumule = 0;
+
+}
+
+double PremiumWallet::calculerFrais(double montant)
+{
+	return montant * 0.005;
+}
+
+double PremiumWallet::deposer(double montant){
+
+	 StandardWallet::deposer(montant);
+	
+}
+
+void PremiumWallet::afficher() const{
+
+	StandardWallet::afficher();
+	cout << "cashBack:" << this->cashbackCumule << endl;
+
+}
+
+void PremiumWallet::afficherType() const{
+	cout<<"Le Type de Portfeuille:PremiumWallet" << endl;
+}
+
+bool PremiumWallet::payer(double montant) override {
+	if (!StandardWallet::payer(montant)) return false;
+	cashbackCumule += montant * 0.01; // calcule hors frais
+	return true;
+}
+
+void PremiumWallet::payer(double montant, string destintaire){
+	 StandardWallet::payer(montant,destintaire);
+}
+
+void PremiumWallet::transferer(double montant, PremiumWallet& pWa){
+
+	if (montant <= solde && this->devise == pWa.devise) {
+		pWa.deposer(montant);
+		cout << "Transfert succes!" << endl;
+	}
+	else {
+		cout << "Transfert Non effectuee!" << endl;
+	}
+}
+
+PremiumWallet::~PremiumWallet(){}

@@ -1,0 +1,42 @@
+#include "Wallet.h"
+
+int Wallet::nbWallets = 0;
+int Wallet::compt = 0;
+
+Wallet::Wallet(double s, string titulaire,int id,string devise):devise(devise),id(++compt) {
+	this->titulaire = titulaire;
+	this->solde = s;
+	this->nbWallets++;
+}
+
+void Wallet::afficher() const{
+
+	cout << "id:" << this->id << endl;
+	cout << "Titulaire:"<<this->titulaire << endl;
+	cout << "devise:"<<this->devise<< endl;
+	cout << "Solde:" <<this->solde<< endl;
+}
+
+bool Wallet::deposer(double montant){
+	if (montant <= solde) {
+		solde = solde + montant;
+		cout << "Montant a ete deposer!" << endl;
+		return true;
+	}
+	return false;
+
+}
+
+bool Wallet::retirer(double montant)
+{
+		if (montant <= 0 || montant > solde)
+			return false;
+
+		solde -= montant;
+		return true;
+	}
+
+
+Wallet::~Wallet(){
+	this->compt--;
+}

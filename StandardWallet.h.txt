@@ -1,0 +1,22 @@
+#pragma once
+#include "Wallet.h"
+class StandardWallet : public Wallet{
+
+public:	
+	StandardWallet(double, string, int, string);
+
+	void afficher()const override ;
+	void afficherType()const override;	
+
+	bool payer(double)override;
+	bool payer(double,string)override;
+
+	void transferer(double, StandardWallet&);
+
+	double deposer(double);
+	double calculerFrais(double)override ;
+	
+	~StandardWallet();
+
+};
+

@@ -1,0 +1,20 @@
+#pragma once
+#include "StandardWallet.h"
+class BusinessWallet :
+   virtual public StandardWallet
+{
+protected:
+	string nomEntreprise;
+	int nbTransactionPro;
+public:
+	BusinessWallet(double, string, int, string, string, int);
+
+	double calculerFrais(double)override;
+
+	void afficherType()const override;
+	void afficher()const override;
+
+	bool payerFacture(double, string);
+	~BusinessWallet();
+};
+

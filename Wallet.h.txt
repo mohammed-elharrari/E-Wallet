@@ -1,0 +1,27 @@
+#pragma once
+#include<iostream>
+using namespace std;
+class Wallet{
+protected:
+	const int id;
+	double solde;
+	string titulaire;
+	const string devise;
+	static int nbWallets;
+	static int compt;
+public:
+	Wallet(double, string,int , string);
+
+	bool deposer(double);
+	bool retirer(double);
+
+	virtual bool payer(double) = 0;
+	virtual bool payer(double,string) = 0;
+
+	virtual void afficher()const = 0;
+	virtual void afficherType()const = 0;	
+	virtual double calculerFrais(double) =0; 
+	virtual ~Wallet();
+
+};
+

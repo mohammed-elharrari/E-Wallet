@@ -1,0 +1,40 @@
+#include "BusinessWallet.h"
+
+BusinessWallet::BusinessWallet(double solde, string titulaire, int id, string devise ,string nomEntreprise, int nbTransaction) :    
+	StandardWallet(solde,titulaire,id,devise)
+{
+	this->nomEntreprise = nomEntreprise;
+	this->nbTransactionPro = 0;
+}
+
+double BusinessWallet::calculerFrais(double montant)
+{
+    return montant * 0.01; 
+}
+
+void BusinessWallet::afficherType() const{
+	cout<<"Type: BusinessWallet" << endl;
+}
+
+void BusinessWallet::afficher() const{
+	StandardWallet::afficher();
+	cout << "Nom Entreprise:" << this->nomEntreprise << endl;
+	cout << "Nombre Transaction Pro:" << this->nbTransactionPro << endl;
+}
+
+bool BusinessWallet::payerFacture(double montant , string fournisseur)
+{
+	if (montant <= solde) {
+		this->solde -= montant;
+		this->nbTransactionPro++;
+		cout << "Paiement de facture de " << montant << " a " << fournisseur << " effectue avec succes!" << endl;
+		return true;
+	}
+	return false;
+
+}
+
+BusinessWallet::~BusinessWallet()
+{
+	
+}

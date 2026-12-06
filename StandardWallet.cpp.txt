@@ -1,0 +1,65 @@
+#include "StandardWallet.h"
+
+StandardWallet::StandardWallet(double s, string titulaire, int id, string devise):
+    Wallet(s,titulaire,id,devise)
+{
+}
+
+void StandardWallet::afficher() const{
+    Wallet::afficher();
+}
+
+void StandardWallet::afficherType() const{
+
+    cout << "Le Type de Portfeuille:StandardWallet" <<endl ;
+}
+
+double StandardWallet::deposer(double montant){
+    return this->Wallet::deposer(montant);
+    
+}
+
+bool StandardWallet::payer(double montant){
+
+    if(montant <= solde &&montant==0){
+         solde -= montant;
+         cout << "Paiement Succes "  << endl;
+         return true;
+    }
+    else {
+        cout << "Solde Insuffisant!" << endl;
+    }
+}
+
+bool StandardWallet::payer(double montant, string destination)
+{
+    if (montant <= solde) {
+       this->solde -= calculerFrais(montant);
+
+        cout << "Paiement Succes vers destinataire:"<<destination << endl;
+    }
+    else{
+        cout << "Solde Insuffisant!" << endl;
+    }
+    return false;
+}
+
+double StandardWallet::calculerFrais(double montant){
+    return montant * 0.02;
+}
+
+
+void StandardWallet::transferer(double montant, StandardWallet& stdWallet) {
+    if (montant <= solde && this->devise==stdWallet.devise){
+         stdWallet.deposer(montant); 
+         solde = solde - montant;
+         cout<<"Transfert succes!" << endl;
+    }else {
+        cout << "Transfert Non effectuee!" << endl;
+    }
+
+}
+
+StandardWallet::~StandardWallet()
+{
+}

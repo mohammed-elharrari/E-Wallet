@@ -1,0 +1,30 @@
+#include "PremiumBusinessWallet.h"
+
+PremiumBusinessWallet::PremiumBusinessWallet(
+	string titulaire,
+	double solde, string devise,int id, string nomEntreprise,int nbTransaction) :
+	StandardWallet(solde, titulaire, id, devise),
+	PremiumWallet(solde, titulaire, id, devise),
+	BusinessWallet(solde,  titulaire, id, devise, nomEntreprise,  nbTransaction)
+{
+}
+
+double PremiumBusinessWallet::calculerFrais(double montant)
+{
+	return montant * 0.0025;
+}
+
+void PremiumBusinessWallet::afficherType() const
+{
+	cout << "Le Type de Portfeuille:PremiumBusinessWallet" << endl;
+}
+
+void PremiumBusinessWallet::afficher() const
+{
+	StandardWallet::afficher();
+	cout << "Entreprise : " << nomEntreprise << endl;
+	cout << "Nombre de factures : " << this->nbTransactionPro << endl;
+	cout << "Cashback cumule : " << cashbackCumule << endl;
+
+}
+
